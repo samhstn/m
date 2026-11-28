@@ -1,4 +1,4 @@
-import { assertEquals, assertThrows } from 'https://deno.land/std@0.210.0/assert/mod.ts'
+import { assertEquals, assertThrows } from '@std/assert'
 import { errorMessage, nvimArgs } from '../lib/contract.ts'
 import Mo from '../lib/mo.ts'
 
@@ -17,9 +17,9 @@ Deno.test('errorMessage handles thrown strings and Errors', () => {
 
 Deno.test('Mo.run keeps a file with spaces as one argument', () => {
   const archive = [{ file: 'sub/my file.txt', n: 3 }, { file: 'a.txt' }]
-  assertEquals(Mo.run(['1'], archive)[1], ['+3', 'sub/my file.txt'])
-  assertEquals(Mo.run(['2'], archive)[1], ['a.txt'])
-  assertEquals(Mo.run([], archive)[1], ['sub/my file.txt', 'a.txt'])
+  assertEquals(Mo.run(['1'], archive).archive, ['+3', 'sub/my file.txt'])
+  assertEquals(Mo.run(['2'], archive).archive, ['a.txt'])
+  assertEquals(Mo.run([], archive).archive, ['sub/my file.txt', 'a.txt'])
 })
 
 Deno.test('Mo.run out of range throws a one-line message', () => {

@@ -6,5 +6,4 @@
 
 export const nvimArgs = (args: string[]) => args.join('\0')
 
-export const errorMessage = (err: unknown) =>
-  err instanceof Error ? err.message : String(err)
+export const errorMessage = (err: unknown) => err instanceof Error ? err.message : String(err)
