@@ -59,6 +59,7 @@ function mg() {
     return 1
   fi
 
+  local OPTIND=1
   while getopts ":clE" opt;do
     if [[ $opt == "?" ]];then
       _mg_usage
