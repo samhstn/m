@@ -1,4 +1,5 @@
 import Archive from './lib/archive.ts'
+import M from './lib/m.ts'
 import Mg from './lib/mg.ts'
 import Mf from './lib/mf.ts'
 import Mo from './lib/mo.ts'
@@ -8,8 +9,9 @@ let output = '', archive = []
 
 switch (head) {
   case 'm':
-    await Archive.write('mr', tail)
-    console.log(tail.join(' '))
+    [output, archive] = M.run(tail)
+    await Archive.write('mr', archive)
+    console.log(output)
     break
   case 'mg':
     [output, archive] = await Mg.run(tail)
