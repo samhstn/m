@@ -9,7 +9,7 @@ class Mo {
       const n = parseInt(args[0])
       const res = archive[n - 1]
       if (!res) {
-        throw 'No results'
+        throw new Error(`no result ${n} (last search had ${archive.length})`)
       }
       let strs: string[]
       if (res.n === undefined) {
