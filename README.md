@@ -15,6 +15,9 @@ $ mf <file pattern>
 # open a search result from the above 2 commands
 $ mo <n>
 
+# open several results, e.g. 1,4,6-10 (step through mg matches with :cnext / :cprev)
+$ mo <selection>
+
 # open the most recently viewed file
 $ mr
 
