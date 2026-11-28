@@ -32,5 +32,6 @@ switch (head) {
     console.log(archive.join(' '))
     break
   default:
-    console.log('unknown!')
+    console.error('usage: m.ts <m|mg|mf|mo|mr> [args...]')
+    Deno.exit(1)
 }
