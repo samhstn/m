@@ -1,3 +1,5 @@
+import { readArchiveFile, writeArchiveFile } from './archive_file.ts'
+
 export type ArchiveEntry = { file: string; n?: number }
 
 export type ArchiveName = 'mr' | 'mo'
@@ -16,7 +18,7 @@ class Archive {
       throw `unknown archive: ${archive}`
     }
     if (contents) {
-      await Deno.writeTextFile(fullFile(archive), JSON.stringify(contents))
+      await writeArchiveFile(fullFile(archive), contents)
     }
   }
 
@@ -24,8 +26,7 @@ class Archive {
     if (!['mr', 'mo'].includes(archive)) {
       throw `unknown archive: ${archive}`
     }
-    const contentsStr = await Deno.readTextFile(fullFile(archive))
-    return JSON.parse(contentsStr)
+    return await readArchiveFile(fullFile(archive))
   }
 }
 
