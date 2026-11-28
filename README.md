@@ -41,9 +41,6 @@ $ ml
 # clone the repo
 git clone git@github.com:samhstn/m.git && cd m
 
-# add an `M_PATH` environment var to your `.zshrc`
-echo "export M_PATH=$HOME/Projects/m" >> ~/.zshrc
-
 # add tool to your .zshrc so it runs on start up
 echo "source $(pwd)/m.zsh" >> ~/.zshrc
 source ~/.zshrc
