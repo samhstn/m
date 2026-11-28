@@ -22,7 +22,7 @@ export const formatLine = (line: Line, index: number) => {
   const slice = (from: number, to?: number) => decoder.decode(bytes.subarray(from, to))
   let match = ''
   let lastIndex = 0
-  for (const {start, end} of line.submatches) {
+  for (const { start, end } of line.submatches) {
     match += slice(lastIndex, start)
     match += gold + slice(start, end) + reset
     lastIndex = end

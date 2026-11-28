@@ -36,23 +36,22 @@ class Mg {
       ]
     })
     const { stdout } = await command.output()
-    const formattedStdout = new TextDecoder().decode(stdout).trim().split('\n').filter(l => l)
+    const formattedStdout = new TextDecoder().decode(stdout).trim().split('\n').filter((l) => l)
     let commandData: Match[]
     if (filesOnly) {
       commandData = formattedStdout.map((file) => ({ file }))
     } else {
-      commandData = 
-        formattedStdout
-          .map(line => JSON.parse(line))
-          .filter(line => line.type === 'match')
-          .map(({ data }) => {
-            return {
-              file: data.path.text,
-              n: data.line_number,
-              match: data.lines.text.replace(/\n$/, ''),
-              submatches: data.submatches.map((s: Submatch) => ({ start: s.start, end: s.end }))
-            }
-          })
+      commandData = formattedStdout
+        .map((line) => JSON.parse(line))
+        .filter((line) => line.type === 'match')
+        .map(({ data }) => {
+          return {
+            file: data.path.text,
+            n: data.line_number,
+            match: data.lines.text.replace(/\n$/, ''),
+            submatches: data.submatches.map((s: Submatch) => ({ start: s.start, end: s.end }))
+          }
+        })
     }
 
     if (commandData.length === 0) {
@@ -61,13 +60,11 @@ class Mg {
 
     return {
       output: commandData.map(formatLine),
-      archive: commandData.map(line => {
+      archive: commandData.map((line) => {
         return {
           file: line.file,
           ...(
-            line.n
-              ? { n: line.n }
-              : {}
+            line.n ? { n: line.n } : {}
           )
         }
       })
