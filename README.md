@@ -23,6 +23,10 @@ $ mr
 
 # run m on the last command args
 $ ml
+
+# show which version of m you have, and update to the latest release
+$ m-version
+$ m-update
 ```
 
 ## Requirements
@@ -35,13 +39,61 @@ $ ml
 
 [`fd`](https://github.com/sharkdp/fd)
 
-## Set up
+## Install
 
 ```bash
-# clone the repo
-git clone git@github.com:samhstn/m.git && cd m
+curl -fsSL https://raw.githubusercontent.com/samhstn/m/main/install.sh | sh
+```
 
-# add tool to your .zshrc so it runs on start up
+Then open a new terminal.
+
+The installer clones m into `~/.m`, checks out the latest
+[release](https://github.com/samhstn/m/releases) and adds a line to your
+`~/.zshrc` that loads m. It warns about any missing requirements, but doesn't
+install them. Running it again is safe.
+
+Installer settings, all optional:
+
+```bash
+M_VERSION=v0.2.0       # install this release instead of the latest (or "main")
+M_INSTALL_DIR=~/tools/m  # install somewhere other than ~/.m
+M_NO_MODIFY_ZSHRC=1    # leave ~/.zshrc alone and print the line to add instead
+```
+
+For example:
+`curl -fsSL https://raw.githubusercontent.com/samhstn/m/main/install.sh | M_VERSION=v0.1.0 sh`
+
+## Update
+
+```bash
+m-version          # which release you have, e.g. v0.1.0
+m-update           # update to the latest release and reload m in this shell
+m-update v0.1.0    # or go to a specific release
+```
+
+Re-running the install command also updates m.
+
+## Develop
+
+To work on m itself, clone it anywhere and load your checkout instead of an
+installed copy:
+
+```bash
+git clone git@github.com:samhstn/m.git && cd m
 echo "source $(pwd)/m.zsh" >> ~/.zshrc
 source ~/.zshrc
 ```
+
+Update a checkout with `git pull`. `m-update` only updates copies installed by
+the installer.
+
+To cut a release, see [docs/releasing.md](docs/releasing.md).
+
+## Uninstall
+
+```bash
+rm -rf ~/.m              # or your M_INSTALL_DIR
+rm -rf ~/.m-archive      # m's history of searches and opened files
+```
+
+Then delete the `# m: …` comment and the `source ".../m.zsh"` line from `~/.zshrc`.

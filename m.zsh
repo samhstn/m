@@ -5,6 +5,22 @@
 # even inside functions and under emulation); :A resolves symlinks.
 typeset -g _m_dir=${${(%):-%x}:A:h}
 
+# m-version: which release of m this is (or the commit, between releases)
+function m-version() {
+  git -C "$_m_dir" describe --tags --always 2>/dev/null || print -r -- unknown
+}
+
+# m-update [version]: update a copy of m installed by install.sh to the latest
+# release, or to the given one, then reload it in this shell
+function m-update() {
+  if [[ $(git -C "$_m_dir" config --get m.installed) != true ]]; then
+    print -r -- "m-update: $_m_dir wasn't installed by install.sh, update it with git pull" >&2
+    return 1
+  fi
+  M_VERSION=${1:-} M_INSTALL_DIR=$_m_dir _M_UPDATING=1 sh "$_m_dir/install.sh" &&
+    source "$_m_dir/m.zsh"
+}
+
 function _mr_usage() {
   cat << EOF
 usage: re-runs the last m or mo command which opened an file in vim
