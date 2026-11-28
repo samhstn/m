@@ -1,30 +1,10 @@
 import { formatLine } from './utils.ts'
+import { parseArgs } from './mg_args.ts'
 
 class Mg {
   static async run(args) {
-    let regex = false
-    let caseSensitive = false
-    let filesOnly = false
-    let sliceIndex = 0
-    if (args[0].startsWith('-')) {
-      sliceIndex = 1
-      if (args[0].includes('E')) {
-        regex = true
-      }
-      if (args[0].includes('c')) {
-        caseSensitive = true
-      }
-      if (args[0].includes('l')) {
-        filesOnly = true
-      }
-    }
-    const command = new Deno.Command('rg', {
-      args: [
-        ...(regex ? [] : ['--fixed-strings', caseSensitive ? '--case-sensitive' : '--smart-case']),
-        ...(filesOnly ? ['--files-with-matches'] : ['--json']),
-        ...args.slice(sliceIndex)
-      ]
-    })
+    const { filesOnly, rgArgs } = parseArgs(args)
+    const command = new Deno.Command('rg', { args: rgArgs })
     const { stdout } = await command.output()
     const formattedStdout = new TextDecoder().decode(stdout).trim().split('\n').filter(l => l)
     let commandData
