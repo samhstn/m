@@ -7,7 +7,7 @@
     "test": "deno test"
   },
   "imports": {
-    "@std/assert": "jsr:@std/assert@^1"
+    "@std/assert": "jsr:@std/assert@^1.0.19"
   },
   // no lockfile: newer Deno writes a lockfile format that Deno 2.0-2.2 cannot read,
   // and m.ts itself has no dependencies to lock
