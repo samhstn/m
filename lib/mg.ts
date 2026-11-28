@@ -1,4 +1,5 @@
 import { formatLine } from './utils.ts'
+import { absolutePath } from './paths.ts'
 
 class Mg {
   static async run(args) {
@@ -53,7 +54,7 @@ class Mg {
       commandData.map(formatLine),
       commandData.map(line => {
         return {
-          file: line.file,
+          file: absolutePath(Deno.cwd(), line.file),
           ...(
             line.n
               ? { n: line.n }

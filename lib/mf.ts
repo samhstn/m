@@ -1,3 +1,5 @@
+import { absolutePath } from './paths.ts'
+
 class Mf {
   static async run(args) {
     const command = new Deno.Command('fd', { args })
@@ -8,7 +10,7 @@ class Mf {
     }
     return [
       formattedStdout.map((line, index) => `  ${index + 1}\t${line}`),
-      formattedStdout
+      formattedStdout.map(file => ({ file: absolutePath(Deno.cwd(), file) }))
     ]
   }
 }

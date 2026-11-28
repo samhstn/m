@@ -2,13 +2,14 @@ import Archive from './lib/archive.ts'
 import Mg from './lib/mg.ts'
 import Mf from './lib/mf.ts'
 import Mo from './lib/mo.ts'
+import { absoluteArgs } from './lib/paths.ts'
 
 const [head, ...tail] = Deno.args
 let output = '', archive = []
 
 switch (head) {
   case 'm':
-    await Archive.write('mr', tail)
+    await Archive.write('mr', absoluteArgs(Deno.cwd(), tail))
     console.log(tail.join(' '))
     break
   case 'mg':
