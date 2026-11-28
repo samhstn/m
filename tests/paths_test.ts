@@ -1,4 +1,4 @@
-import { assertEquals } from 'https://deno.land/std@0.210.0/assert/mod.ts'
+import { assertEquals } from '@std/assert'
 import { absoluteArgs, absolutePath } from '../lib/paths.ts'
 
 Deno.test('absolutePath resolves a relative file against cwd', () => {

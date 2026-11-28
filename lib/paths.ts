@@ -14,4 +14,4 @@ export const absolutePath = (cwd: string, file: string) => {
 
 // m args: +N line jumps and -flags pass through, everything else is a file.
 export const absoluteArgs = (cwd: string, args: string[]) =>
-  args.map(arg => /^[+-]/.test(arg) ? arg : absolutePath(cwd, arg))
+  args.map((arg) => /^[+-]/.test(arg) ? arg : absolutePath(cwd, arg))

@@ -1,8 +1,18 @@
 import { formatLine } from './utils.ts'
+import type { ArchiveEntry } from './archive.ts'
 import { absolutePath } from './paths.ts'
 
+type Submatch = { start: number; end: number }
+
+type Match = ArchiveEntry & {
+  match?: string
+  submatches?: Submatch[]
+}
+
+export type MgResult = { output: string[]; archive?: ArchiveEntry[] }
+
 class Mg {
-  static async run(args) {
+  static async run(args: string[]): Promise<MgResult> {
     let regex = false
     let caseSensitive = false
     let filesOnly = false
@@ -27,42 +37,39 @@ class Mg {
       ]
     })
     const { stdout } = await command.output()
-    const formattedStdout = new TextDecoder().decode(stdout).trim().split('\n').filter(l => l)
-    let commandData
+    const formattedStdout = new TextDecoder().decode(stdout).trim().split('\n').filter((l) => l)
+    let commandData: Match[]
     if (filesOnly) {
       commandData = formattedStdout.map((file) => ({ file }))
     } else {
-      commandData = 
-        formattedStdout
-          .map(line => JSON.parse(line))
-          .filter(line => line.type === 'match')
-          .map(({ data }) => {
-            return {
-              file: data.path.text,
-              n: data.line_number,
-              match: data.lines.text.replace(/\n$/, ''),
-              submatches: data.submatches.map(s => ({ start: s.start, end: s.end }))
-            }
-          })
+      commandData = formattedStdout
+        .map((line) => JSON.parse(line))
+        .filter((line) => line.type === 'match')
+        .map(({ data }) => {
+          return {
+            file: data.path.text,
+            n: data.line_number,
+            match: data.lines.text.replace(/\n$/, ''),
+            submatches: data.submatches.map((s: Submatch) => ({ start: s.start, end: s.end }))
+          }
+        })
     }
 
     if (commandData.length === 0) {
-      return [['No results']]
+      return { output: ['No results'] }
     }
 
-    return [
-      commandData.map(formatLine),
-      commandData.map(line => {
+    return {
+      output: commandData.map(formatLine),
+      archive: commandData.map((line) => {
         return {
           file: absolutePath(Deno.cwd(), line.file),
           ...(
-            line.n
-              ? { n: line.n }
-              : {}
+            line.n ? { n: line.n } : {}
           )
         }
       })
-    ]
+    }
   }
 }
 
