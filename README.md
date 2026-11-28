@@ -38,11 +38,6 @@ $ ml
 # clone the repo
 git clone git@github.com:samhstn/m.git && cd m
 
-# set up the archive
-mkdir -p $HOME/.m-archive
-echo '[]' > $HOME/.m-archive/mr.json
-echo '[]' > $HOME/.m-archive/mo.json
-
 # add an `M_PATH` environment var to your `.zshrc`
 echo "export M_PATH=$HOME/Projects/m" >> ~/.zshrc
 
