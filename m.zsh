@@ -36,11 +36,21 @@ function run_m() {
     --allow-read="$HOME/.m-archive" \
     --allow-write="$HOME/.m-archive" \
     --allow-run=rg,fd \
-    $M_PATH/m.ts $@
+    $M_PATH/m.ts "$@"
+}
+
+# m, mo and mr: on success m.ts prints nvim's arguments NUL-separated and
+# exits 0; on failure it prints a message to stderr and exits non-zero, in
+# which case nvim is not launched. See lib/contract.ts.
+function _m_nvim() {
+  local out
+  out=$(run_m "$@") || return
+  local args=(${(0)out})
+  nvim "${args[@]}"
 }
 
 function m() {
-  nvim $(run_m m $@)
+  _m_nvim m "$@"
 }
 
 function mg() {
@@ -61,7 +71,7 @@ function mg() {
 
 function mo() {
   if [[ $# -eq 0 ]] || ([[ $# -eq 1 ]] && [[ $1 =~ '^[0-9,]+$' ]]); then
-    nvim $(run_m mo $@)
+    _m_nvim mo "$@"
   else
     _mo_usage
     return 1
@@ -74,7 +84,7 @@ function mr() {
     return 1
   fi
 
-  nvim $(run_m mr)
+  _m_nvim mr
 }
 
 function mf() {
@@ -89,5 +99,5 @@ function mf() {
 function ml() {
   read -r first rest <<< $(fc -lnr | head -1)
 
-  m $rest
+  m "${(Q@)${(z)rest}}"
 }

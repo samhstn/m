@@ -1,37 +1,57 @@
-import Archive from './lib/archive.ts'
+import Archive, { type ArchiveEntry } from './lib/archive.ts'
 import Mg from './lib/mg.ts'
 import Mf from './lib/mf.ts'
 import Mo from './lib/mo.ts'
+import { errorMessage, nvimArgs } from './lib/contract.ts'
 
 const [head, ...tail] = Deno.args
-let output = '', archive = []
+
+// Contract with m.zsh (see lib/contract.ts): m, mo and mr print nvim's
+// arguments NUL-separated and exit 0. Any failure, including an uncaught
+// exception, prints a one-line message to stderr and exits 1.
+const fail = (err: unknown) => {
+  console.error(`${head ?? 'm'}: ${errorMessage(err)}`)
+  Deno.exit(1)
+}
+globalThis.addEventListener('error', (e) => {
+  e.preventDefault()
+  fail(e.error)
+})
+globalThis.addEventListener('unhandledrejection', (e) => {
+  e.preventDefault()
+  fail(e.reason)
+})
 
 switch (head) {
   case 'm':
     await Archive.write('mr', tail)
-    console.log(tail.join(' '))
+    console.log(nvimArgs(tail))
     break
-  case 'mg':
-    [output, archive] = await Mg.run(tail)
+  case 'mg': {
+    const { output, archive } = await Mg.run(tail)
     await Archive.write('mo', archive)
     console.log(output.join('\n'))
     break
-  case 'mf':
-    [output, archive] = await Mf.run(tail)
-    await Archive.write('mo', archive)
+  }
+  case 'mf': {
+    const { output, archive } = await Mf.run(tail)
+    // Mf archives bare file paths rather than ArchiveEntry objects; this cast
+    // keeps that existing behaviour as-is until it is fixed separately
+    await Archive.write('mo', archive as unknown as ArchiveEntry[] | undefined)
     console.log(output.join('\n'))
     break
-  case 'mo':
-    archive = await Archive.read('mo');
-    [output, archive] = await Mo.run(tail, archive)
+  }
+  case 'mo': {
+    const { archive } = Mo.run(tail, await Archive.read('mo'))
     await Archive.write('mr', archive)
-    console.log(output)
+    console.log(nvimArgs(archive))
     break
-  case 'mr':
-    archive = await Archive.read('mr')
-    console.log(archive.join(' '))
+  }
+  case 'mr': {
+    const archive = await Archive.read('mr')
+    console.log(nvimArgs(archive))
     break
+  }
   default:
-    console.error('usage: m.ts <m|mg|mf|mo|mr> [args...]')
-    Deno.exit(1)
+    throw `unknown command: ${head ?? '(none)'}; usage: m.ts <m|mg|mf|mo|mr> [args...]`
 }
