@@ -31,7 +31,12 @@ EOF
 }
 
 function run_m() {
-  deno run --allow-env --allow-read --allow-run --allow-write $M_PATH/m.ts "$@"
+  deno run \
+    --allow-env=HOME \
+    --allow-read="$HOME/.m-archive" \
+    --allow-write="$HOME/.m-archive" \
+    --allow-run=rg,fd \
+    $M_PATH/m.ts "$@"
 }
 
 # m, mo and mr: on success m.ts prints nvim's arguments NUL-separated and

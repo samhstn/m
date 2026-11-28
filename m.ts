@@ -53,5 +53,5 @@ switch (head) {
     break
   }
   default:
-    throw `unknown command: ${head}`
+    throw `unknown command: ${head ?? '(none)'}; usage: m.ts <m|mg|mf|mo|mr> [args...]`
 }
