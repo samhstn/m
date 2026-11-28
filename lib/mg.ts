@@ -1,5 +1,6 @@
 import { formatLine } from './utils.ts'
 import type { ArchiveEntry } from './archive.ts'
+import { absolutePath } from './paths.ts'
 
 type Submatch = { start: number; end: number }
 
@@ -62,7 +63,7 @@ class Mg {
       output: commandData.map(formatLine),
       archive: commandData.map((line) => {
         return {
-          file: line.file,
+          file: absolutePath(Deno.cwd(), line.file),
           ...(
             line.n ? { n: line.n } : {}
           )

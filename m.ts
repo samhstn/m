@@ -1,9 +1,10 @@
-import Archive, { type ArchiveEntry } from './lib/archive.ts'
+import Archive from './lib/archive.ts'
 import M from './lib/m.ts'
 import Mg from './lib/mg.ts'
 import Mf from './lib/mf.ts'
 import Mo from './lib/mo.ts'
 import { errorMessage, nvimArgs } from './lib/contract.ts'
+import { absoluteArgs } from './lib/paths.ts'
 
 const [head, ...tail] = Deno.args
 
@@ -25,7 +26,7 @@ globalThis.addEventListener('unhandledrejection', (e) => {
 
 switch (head) {
   case 'm': {
-    const { archive } = M.run(tail)
+    const { archive } = M.run(absoluteArgs(Deno.cwd(), tail))
     await Archive.write('mr', archive)
     console.log(nvimArgs(tail))
     break
@@ -38,9 +39,7 @@ switch (head) {
   }
   case 'mf': {
     const { output, archive } = await Mf.run(tail)
-    // Mf archives bare file paths rather than ArchiveEntry objects; this cast
-    // keeps that existing behaviour as-is until it is fixed separately
-    await Archive.write('mo', archive as unknown as ArchiveEntry[] | undefined)
+    await Archive.write('mo', archive)
     console.log(output.join('\n'))
     break
   }

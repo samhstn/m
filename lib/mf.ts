@@ -1,5 +1,7 @@
-// archive is the bare file paths fd printed, not ArchiveEntry objects
-export type MfResult = { output: string[]; archive?: string[] }
+import type { ArchiveEntry } from './archive.ts'
+import { absolutePath } from './paths.ts'
+
+export type MfResult = { output: string[]; archive?: ArchiveEntry[] }
 
 class Mf {
   static async run(args: string[]): Promise<MfResult> {
@@ -11,7 +13,7 @@ class Mf {
     }
     return {
       output: formattedStdout.map((line, index) => `  ${index + 1}\t${line}`),
-      archive: formattedStdout
+      archive: formattedStdout.map((file) => ({ file: absolutePath(Deno.cwd(), file) }))
     }
   }
 }
