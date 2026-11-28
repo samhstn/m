@@ -18,7 +18,7 @@ export const formatLine = (line: Line, index: number) => {
   }
   let match = ''
   let lastIndex = 0
-  for (const {start, end} of line.submatches) {
+  for (const { start, end } of line.submatches) {
     match += line.match.slice(lastIndex, start)
     match += gold + line.match.slice(start, end) + reset
     lastIndex = end
