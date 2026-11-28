@@ -1,5 +1,10 @@
 #!/bin/zsh
 
+# Where this file lives, recorded when it is sourced, so run_m can find m.ts
+# without any configuration. %x is the file being sourced (unlike $0, it holds
+# even inside functions and under emulation); :A resolves symlinks.
+typeset -g _m_dir=${${(%):-%x}:A:h}
+
 function _mr_usage() {
   cat << EOF
 usage: re-runs the last m or mo command which opened an file in vim
@@ -37,7 +42,7 @@ function run_m() {
     --allow-read="$HOME/.m-archive" \
     --allow-write="$HOME/.m-archive" \
     --allow-run=rg,fd \
-    $M_PATH/m.ts "$@"
+    "$_m_dir/m.ts" "$@"
 }
 
 # m, mo and mr: on success m.ts prints nvim's arguments NUL-separated and
