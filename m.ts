@@ -2,14 +2,31 @@ import Archive from './lib/archive.ts'
 import Mg from './lib/mg.ts'
 import Mf from './lib/mf.ts'
 import Mo from './lib/mo.ts'
+import { errorMessage, nvimArgs } from './lib/contract.ts'
 
 const [head, ...tail] = Deno.args
 let output = '', archive = []
 
+// Contract with m.zsh (see lib/contract.ts): m, mo and mr print nvim's
+// arguments NUL-separated and exit 0. Any failure, including an uncaught
+// exception, prints a one-line message to stderr and exits 1.
+const fail = (err: unknown) => {
+  console.error(`${head ?? 'm'}: ${errorMessage(err)}`)
+  Deno.exit(1)
+}
+globalThis.addEventListener('error', (e) => {
+  e.preventDefault()
+  fail(e.error)
+})
+globalThis.addEventListener('unhandledrejection', (e) => {
+  e.preventDefault()
+  fail(e.reason)
+})
+
 switch (head) {
   case 'm':
     await Archive.write('mr', tail)
-    console.log(tail.join(' '))
+    console.log(nvimArgs(tail))
     break
   case 'mg':
     [output, archive] = await Mg.run(tail)
@@ -25,12 +42,12 @@ switch (head) {
     archive = await Archive.read('mo');
     [output, archive] = await Mo.run(tail, archive)
     await Archive.write('mr', archive)
-    console.log(output)
+    console.log(nvimArgs(archive))
     break
   case 'mr':
     archive = await Archive.read('mr')
-    console.log(archive.join(' '))
+    console.log(nvimArgs(archive))
     break
   default:
-    console.log('unknown!')
+    throw `unknown command: ${head}`
 }
