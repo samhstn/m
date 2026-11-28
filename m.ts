@@ -1,4 +1,5 @@
 import Archive, { type ArchiveEntry } from './lib/archive.ts'
+import M from './lib/m.ts'
 import Mg from './lib/mg.ts'
 import Mf from './lib/mf.ts'
 import Mo from './lib/mo.ts'
@@ -23,10 +24,12 @@ globalThis.addEventListener('unhandledrejection', (e) => {
 })
 
 switch (head) {
-  case 'm':
-    await Archive.write('mr', tail)
+  case 'm': {
+    const { archive } = M.run(tail)
+    await Archive.write('mr', archive)
     console.log(nvimArgs(tail))
     break
+  }
   case 'mg': {
     const { output, archive } = await Mg.run(tail)
     await Archive.write('mo', archive)
