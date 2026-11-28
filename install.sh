@@ -27,12 +27,7 @@ die() {
 # m needs these when it runs, not to install, so a missing one is a warning
 check_requirements() {
   command -v zsh >/dev/null 2>&1 || warn "zsh not found: m is a set of zsh functions"
-  if command -v deno >/dev/null 2>&1; then
-    deno_major=$(deno --version | sed -n 's/^deno \([0-9][0-9]*\)\..*/\1/p')
-    [ "${deno_major:-0}" -ge 2 ] || warn "m needs Deno 2 or later, found: $(deno --version | head -n 1)"
-  else
-    warn "deno not found, install it from https://deno.com"
-  fi
+  command -v deno >/dev/null 2>&1 || warn "deno not found, install it from https://deno.com"
   for tool in rg fd nvim; do
     command -v "$tool" >/dev/null 2>&1 || warn "$tool not found, m needs it"
   done

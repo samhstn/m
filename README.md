@@ -31,7 +31,7 @@ $ m-update
 
 ## Requirements
 
-[`deno`](https://deno.com/) (Deno 2 or later)
+[`deno`](https://deno.com/)
 
 [`nvim`](https://neovim.io/)
 
