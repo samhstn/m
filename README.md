@@ -24,7 +24,7 @@ $ ml
 
 ## Requirements
 
-[`deno`](https://deno.com/)
+[`deno`](https://deno.com/) (Deno 2 or later)
 
 [`nvim`](https://neovim.io/)
 

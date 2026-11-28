@@ -1,4 +1,4 @@
-import { assertEquals, assertRejects } from 'https://deno.land/std@0.210.0/assert/mod.ts'
+import { assertEquals, assertRejects } from '@std/assert'
 import { readArchiveFile, writeArchiveFile } from '../lib/archive_file.ts'
 
 Deno.test('readArchiveFile returns [] when the file does not exist', async () => {
