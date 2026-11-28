@@ -17,10 +17,11 @@ EOF
 
 function _mo_usage() {
   cat << EOF
-usage: mo [n]
-    mo opens in vim all of the last files returned from mg
-    mo n (where n is an integer) opens in vim the nth mg match
-         and jumps to the correct line
+usage: mo [selection]
+    mo           opens in vim all of the last files returned from mg or mf
+    mo n         opens in vim the nth result and jumps to its line
+    mo 1,4,6-10  opens several results; mg matches open as a quickfix
+                 list, step through them with :cnext and :cprev
 EOF
 }
 
@@ -71,7 +72,7 @@ function mg() {
 }
 
 function mo() {
-  if [[ $# -eq 0 ]] || ([[ $# -eq 1 ]] && [[ $1 =~ '^[0-9,]+$' ]]); then
+  if [[ $# -eq 0 ]] || ([[ $# -eq 1 ]] && [[ $1 =~ '^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$' ]]); then
     _m_nvim mo "$@"
   else
     _mo_usage
